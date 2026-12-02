@@ -40,8 +40,9 @@ POEMS = [
       lines=["头上红冠不用裁，", "满身雪白走将来。", "平生不敢轻言语，", "一叫千门万户开。"]),
  dict(id="14", name="画", voice="xiaoyi", note="抒情·静",
       lines=["远看山有色，", "近听水无声。", "春去花还在，", "人来鸟不惊。"]),
- dict(id="15", name="风", voice="yunxia", note="叙事·四句四种力",
-      lines=["解落三秋叶，", "能开二月花。", "过江千尺浪，", "入竹万竿斜。"]),
+ dict(id="15", name="风", voice="yunxia", note="叙事·四句四种力；斜按用户口径读 xiá",
+      # 每句可写成 (显示文本, 送进 TTS 的文本)；「斜」要读 xiá，用「霞」的音
+      lines=["解落三秋叶，", "能开二月花。", "过江千尺浪，", ("入竹万竿斜。", "入竹万竿霞。")]),
  dict(id="16", name="古朗月行", voice="xiaoyi", note="抒情·孩子口吻",
       lines=["小时不识月，", "呼作白玉盘。", "又疑瑶台镜，", "飞在青云端。"]),
  dict(id="17", name="赠汪伦", voice="xiaoyi", note="抒情·末句放慢",
@@ -173,10 +174,11 @@ def main():
     for p in poems:
         d = poem_dir(p["id"], p["name"])
         wavs, engines, ok = [], set(), True
-        for i, text in enumerate(p["lines"], 1):
+        for i, item in enumerate(p["lines"], 1):
+            text, spoken = (item, item) if isinstance(item, str) else item
             path = os.path.join(d, f"{p['id']}-{i}.wav")
             if force or not os.path.exists(path) or os.path.getsize(path) < 10000:
-                eng = synth_line(text, path, p["voice"], use_piper)
+                eng = synth_line(spoken, path, p["voice"], use_piper)
                 engines.add(eng)
             else:
                 engines.add("已有")
