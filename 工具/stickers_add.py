@@ -11,6 +11,7 @@ EXTRA = [
     ("11_江南", "11", "https://aka.doubaocdn.com/s/WHf6s7slkf"),
     ("12_悯农", "12", "https://aka.doubaocdn.com/s/5dnVRv5Lvt"),
     ("13_画鸡", "13", "https://aka.doubaocdn.com/s/cN6Pmf8Lz1"),
+    ("14_画", "14", "https://aka.doubaocdn.com/s/WpZCOboiaU"),
 ]
 
 for folder, num, url in EXTRA:
