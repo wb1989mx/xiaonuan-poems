@@ -18,7 +18,7 @@ export function Talk({ poem }: { poem: Poem }) {
       <div className="talk-grid">
         <div className="talk-card">
           <h3>这首诗在说什么</h3>
-          <div className="poem">
+          <div className={`poem${poem.lines.length > 4 ? ' compact' : ''}`}>
             {poem.lines.map((ln, i) => (
               <div key={i}>
                 {ln.text}

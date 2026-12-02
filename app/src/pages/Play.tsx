@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Poem } from '../types'
-import { audioUrl, poems as allPoems } from '../content'
+import { groupsOf, groupText, poems as allPoems, audioUrl } from '../content'
 import { playAudio } from '../lib/audio'
 import { go } from '../lib/router'
 import { Chrome } from '../components/Frame'
@@ -52,11 +52,15 @@ function pickDistractors(target: string, seed: string, n = 5): string[] {
   return rotated.slice(0, n)
 }
 
-/** 玩：第 1 关排一排，第 2 关找一找 */
+/** 玩：第 1 关排一排，第 2 关找一找。长诗按句组出牌，组内几句连着读 */
 export function Play({ poem, start = 'order' }: { poem: Poem; start?: 'order' | 'find' }) {
   const [stage, setStage] = useState<'order' | 'find'>(start)
 
-  const pool = useMemo(() => shuffle(poem.lines.map((_, i) => i)), [poem.id])
+  /** 句组：普通四句诗是一句一组；《江南》是七句四组 */
+  const groups = useMemo(() => groupsOf(poem), [poem.id])
+  const byGroup = groups.length !== poem.lines.length
+
+  const pool = useMemo(() => shuffle(groups.map((_, i) => i)), [poem.id])
   const [placed, setPlaced] = useState<number[]>([])
   const [wrong, setWrong] = useState<number | null>(null)
 
@@ -64,15 +68,25 @@ export function Play({ poem, start = 'order' }: { poem: Poem; start?: 'order' | 
   const [found, setFound] = useState<number>(0)
   const [shake, setShake] = useState<string | null>(null)
 
+  /** 播一组：组内多句逐句串播，最后一句读完再回调 */
+  const playGroup = (gi: number, done?: () => void) => {
+    const lines = groups[gi].lines
+    const step = (k: number) => {
+      if (k >= lines.length) {
+        done?.()
+        return
+      }
+      playAudio(audioUrl(poem, poem.lines[lines[k]].audio), () => step(k + 1))
+    }
+    step(0)
+  }
+
   const tapOrder = (idx: number) => {
     const expected = placed.length
     if (idx === expected) {
       const next = [...placed, idx]
       setPlaced(next)
-      playAudio(audioUrl(poem, poem.lines[idx].audio))
-      if (next.length === poem.lines.length) {
-        setTimeout(() => setStage('find'), 1000)
-      }
+      playGroup(idx, next.length === groups.length ? () => setTimeout(() => setStage('find'), 700) : undefined)
     } else {
       setWrong(expected)
       setTimeout(() => setWrong(null), 420)
@@ -102,19 +116,19 @@ export function Play({ poem, start = 'order' }: { poem: Poem; start?: 'order' | 
   }, [cur?.ch, found, poem.id])
 
   return (
-    <div className="page play-page">
+    <div className={`page play-page${byGroup ? ' grouped' : ''}`}>
       <Chrome backTo={`/p/${poem.id}`} />
 
       {stage === 'order' ? (
         <>
           <div className="page-title">
             <span className="t">排一排</span>
-            <span className="s">第一关 · 把四句摆回原来的顺序</span>
+            <span className="s">{byGroup ? `第一关 · 把${groups.length}组句子摆回原来的顺序` : '第一关 · 把四句摆回原来的顺序'}</span>
           </div>
 
           <div className="play-area">
             <div className="slots">
-              {poem.lines.map((_, slot) => {
+              {groups.map((_, slot) => {
                 const filled = placed[slot]
                 const isWrong = wrong === slot
                 return (
@@ -122,30 +136,30 @@ export function Play({ poem, start = 'order' }: { poem: Poem; start?: 'order' | 
                     key={slot}
                     className={`slot ${filled !== undefined ? 'filled' : ''} ${isWrong ? 'wrong' : ''}`}
                   >
-                    <span className="tag">第 {slot + 1} 句</span>
-                    {filled !== undefined ? poem.lines[filled].text : ''}
+                    <span className="tag">第 {slot + 1} {byGroup ? '组' : '句'}</span>
+                    {filled !== undefined ? groupText(poem, groups[filled]) : ''}
                   </div>
                 )
               })}
             </div>
 
             <div className="pool">
-              {pool.map((idx) => (
+              {pool.map((gi) => (
                 <button
-                  key={idx}
-                  className={placed.includes(idx) ? 'used' : ''}
-                  onClick={() => tapOrder(idx)}
+                  key={gi}
+                  className={placed.includes(gi) ? 'used' : ''}
+                  onClick={() => tapOrder(gi)}
                 >
-                  {poem.lines[idx].text}
+                  {groupText(poem, groups[gi])}
                 </button>
               ))}
             </div>
 
             <div className="play-tip">
               {placed.length === 0
-                ? '先点哪一句是第一句'
-                : placed.length < poem.lines.length
-                  ? `对了 ${placed.length} 句，接着来`
+                ? `先点哪${byGroup ? '一组' : '一句'}是第一${byGroup ? '组' : '句'}`
+                : placed.length < groups.length
+                  ? `对了 ${placed.length} ${byGroup ? '组' : '句'}，接着来`
                   : '排好了，下一关'}
             </div>
           </div>

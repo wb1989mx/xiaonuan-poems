@@ -6,6 +6,12 @@ export interface Line {
   audio: string
 }
 
+/** 句组：几句共用一张场景图。没有 groups 的诗按「一句一景」处理 */
+export interface LineGroup {
+  scene: number
+  lines: number[]
+}
+
 export interface Poem {
   id: string
   title: string
@@ -17,4 +23,5 @@ export interface Poem {
   audioFull: string
   scenes: string[]
   sticker: string
+  groups?: LineGroup[]
 }

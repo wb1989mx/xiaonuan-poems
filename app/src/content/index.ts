@@ -1,4 +1,4 @@
-import type { Poem } from '../types'
+import type { LineGroup, Poem } from '../types'
 
 const modules = import.meta.glob('./poems/*.json', { eager: true }) as Record<
   string,
@@ -28,4 +28,24 @@ export function audioUrl(poem: Poem, key: string): string {
 
 export function stickerUrl(poem: Poem): string {
   return asset(`poems/${poem.id}/${poem.sticker}.webp`)
+}
+
+/** 句组：没写 groups 的诗，一句一组、一句一景 */
+export function groupsOf(poem: Poem): LineGroup[] {
+  if (poem.groups && poem.groups.length) return poem.groups
+  return poem.lines.map((_, i) => ({ scene: i, lines: [i] }))
+}
+
+/** 某一句该用第几张场景图 */
+export function sceneIndexOfLine(poem: Poem, line: number): number {
+  const g = groupsOf(poem).find((gr) => gr.lines.includes(line))
+  const i = g ? g.scene : line
+  return Math.min(Math.max(i, 0), poem.scenes.length - 1)
+}
+
+/** 一组句子的整段文字，用于排一排的牌面（去掉句末标点，句间用逗号） */
+export function groupText(poem: Poem, g: LineGroup): string {
+  return g.lines
+    .map((i) => poem.lines[i].text.replace(/[，。？！、；：]$/, ''))
+    .join('，')
 }

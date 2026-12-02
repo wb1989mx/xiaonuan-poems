@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Poem } from '../types'
-import { audioUrl, sceneUrl } from '../content'
+import { audioUrl, sceneIndexOfLine, sceneUrl } from '../content'
 import { playAudio } from '../lib/audio'
 import { go } from '../lib/router'
 import { Chrome } from '../components/Frame'
@@ -31,7 +31,7 @@ export function Look({ poem }: { poem: Poem }) {
   return (
     <div className="page look-page">
       <div className="look-scene" onClick={next}>
-        <img className="shot" src={sceneUrl(poem, i)} alt={`${poem.title} 第 ${i + 1} 句`} />
+        <img className="shot" src={sceneUrl(poem, sceneIndexOfLine(poem, i))} alt={`${poem.title} 第 ${i + 1} 句`} />
       </div>
       <Chrome backTo={`/p/${poem.id}`} />
 

@@ -2,7 +2,7 @@
 """生成 app/src/content/poems/0X.json：诗文、逐字拼音、释义、讲稿、玩法数据。
 拼音用 pypinyin，多音字按人工指定覆盖（并在脚本里断言字符对得上，防止覆盖错位）。
 """
-import json, os
+import json, os, sys
 from pypinyin import lazy_pinyin, Style
 
 OUT_DIR = r"D:\Doubao\活学活用\儿童学习平台\app\src\content\poems"
@@ -129,6 +129,35 @@ POEMS = [
         "“孤”“独”是一对，一个人一条船；越冷越静，越显得那个人稳。",
         "问一句：这样的天，他真的能钓到鱼吗？"],
   overrides={}),
+ dict(id="11", title="江南", author="乐府民歌", dynasty="汉",
+  lead="一首汉朝的歌，不知道是谁写的。唱的是采莲：荷叶密得数不过来，鱼就在叶子底下四处游。",
+  lines=[
+   ("江南可采莲", "江南这地方，可以下塘采莲蓬。"),
+   ("莲叶何田田", "荷叶一片挨着一片，密得数不过来。"),
+   ("鱼戏莲叶间", "鱼在荷叶的缝里穿来穿去。"),
+   ("鱼戏莲叶东", "往东边游过去了。"),
+   ("鱼戏莲叶西", "又往西边游。"),
+   ("鱼戏莲叶南", "往南边去。"),
+   ("鱼戏莲叶北", "再往北边去。"),
+  ],
+  talk=["四句里只换了四个字：东、西、南、北。鱼其实没游远，是我们跟着它的方向看了一圈。",
+        "“田田”读 tián tián，说的是荷叶又密又圆，不是田地的田。",
+        "问一句：鱼真的把四个方向都游遍了吗？"],
+  groups=[{"scene": 0, "lines": [0]}, {"scene": 1, "lines": [1]},
+          {"scene": 2, "lines": [2]}, {"scene": 3, "lines": [3, 4, 5, 6]}],
+  overrides={}),
+ dict(id="12", title="悯农", author="李绅", dynasty="唐",
+  lead="中午最热的时候，农夫还在田里锄草，汗一滴一滴落在土上。",
+  lines=[
+   ("锄禾日当午", "太阳正当头，他还在给禾苗锄草。"),
+   ("汗滴禾下土", "汗顺着下巴，滴进禾苗底下的土里。"),
+   ("谁知盘中餐", "谁知道碗里这一口饭，"),
+   ("粒粒皆辛苦", "一粒一粒，都是这样苦出来的。"),
+  ],
+  talk=["前两句在地里，后两句在碗里，中间隔着一整个夏天。",
+        "“悯”是心疼。他不是可怜农夫，是心疼。",
+        "问一句：一碗饭里，大概有多少粒米？"],
+  overrides={}),
 ]
 
 
@@ -150,7 +179,10 @@ def pinyin_of(text, overrides, pid, li):
 
 
 def main():
+    only = sys.argv[1:]
     for p in POEMS:
+        if only and p["id"] not in only:
+            continue
         lines = []
         for li, (text, meaning) in enumerate(p["lines"]):
             lines.append({
@@ -167,6 +199,8 @@ def main():
             "scenes": ["s1", "s2", "s3", "s4"],
             "sticker": "sticker",
         }
+        if p.get("groups"):
+            item["groups"] = p["groups"]
         with open(os.path.join(OUT_DIR, p["id"] + ".json"), "w", encoding="utf-8") as f:
             json.dump(item, f, ensure_ascii=False, indent=2)
         print("写出", p["id"], p["title"], "".join(x["pinyin"][i] + " " for x in lines[:1] for i in range(len(x["pinyin"]))))

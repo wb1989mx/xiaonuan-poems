@@ -31,7 +31,7 @@ export function Read({ poem }: { poem: Poem }) {
           <span className="s">点哪一句，读哪一句</span>
         </div>
 
-        <div className="line-list">
+        <div className={`line-list${poem.lines.length > 4 ? ' compact' : ''}`}>
           {poem.lines.map((ln, i) => (
             <button
               key={i}
