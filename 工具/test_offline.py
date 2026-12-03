@@ -6,7 +6,7 @@
 做法：
   1. 连上一个已启动的无头 Chrome（--remote-debugging-port）
   2. 等 navigator.serviceWorker.controller 出现
-  3. 读 caches 里 nuanshu-v3 的条目数
+  3. 读 caches 里 nuanshu-v4 的条目数
   4. Network.emulateNetworkConditions 切离线 → reload → 截图
 
 用法：
@@ -74,7 +74,7 @@ def main():
     print("SW 控制页面：", ok)
 
     count = cdp.eval(
-        "caches.open('nuanshu-v3').then(c => c.keys()).then(k => k.length)",
+        "caches.open('nuanshu-v4').then(c => c.keys()).then(k => k.length)",
         await_promise=True,
     )
     print("缓存条目数：", count)
@@ -104,4 +104,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

@@ -727,6 +727,22 @@ body {
   gap: 8px;
 }
 
+/* 英语贴纸页：不沿用诗词的 5 列左对齐，改成整块居中的 4+3 排布 */
+.sticker-grid.en {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: flex-start;
+  gap: 28px 30px;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 10px 0 24px;
+}
+
+.sticker-grid.en .sticker-slot { width: 132px; }
+.sticker-grid.en .sticker-slot .cap { font-size: 15px; }
+
 .sticker-slot .disc {
   width: 132px;
   height: 132px;

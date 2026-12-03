@@ -42,7 +42,7 @@ export function Stickers() {
       </div>
 
       {showEn ? (
-        <div className="sticker-grid">
+        <div className="sticker-grid en">
           {units.map((u) => (
             <div className="sticker-slot" key={u.id}>
               <div className={`disc ${enHasSticker(u.id) ? 'has' : ''}`}>
