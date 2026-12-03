@@ -43,8 +43,8 @@ export interface EnLine {
 }
 
 export interface EnChant {
-  lines: number[]     // 指 lines 里哪几句组成 chant
-  audioFull: string
+  lines: string[]      // chant 逐句英文（不配中文，跟读用）
+  audio: string        // 整段音频 key
 }
 
 export interface EnUnit {

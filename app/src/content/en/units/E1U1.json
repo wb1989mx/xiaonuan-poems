@@ -1,0 +1,38 @@
+{
+  "id": "E1U1",
+  "unitNo": 1,
+  "title": "School",
+  "zhTitle": "学校",
+  "lead": "I have a book.",
+  "words": [
+    { "word": "book", "ipa": "bʊk", "zh": "书", "img": "w1", "audio": "w1" },
+    { "word": "ruler", "ipa": "ˈruːlə", "zh": "尺子", "img": "w2", "audio": "w2" },
+    { "word": "pencil", "ipa": "ˈpensl", "zh": "铅笔", "img": "w3", "audio": "w3" },
+    { "word": "schoolbag", "ipa": "ˈskuːlbæɡ", "zh": "书包", "img": "w4", "audio": "w4" },
+    { "word": "teacher", "ipa": "ˈtiːtʃə", "zh": "老师", "img": "w5", "audio": "w5" }
+  ],
+  "lines": [
+    { "text": "I have a ruler.", "zh": "我有一把尺子。", "audio": "l1" },
+    { "text": "I have a pencil.", "zh": "我有一支铅笔。", "audio": "l2" },
+    { "text": "I have a book.", "zh": "我有一本书。", "audio": "l3" },
+    { "text": "I have a schoolbag.", "zh": "我有一个书包。", "audio": "l4" }
+  ],
+  "chant": {
+    "lines": [
+      "Hello, pencil!",
+      "Hello, ruler!",
+      "Hello, schoolbag!",
+      "Hello, book!",
+      "Hello, teacher!",
+      "Hello! Hello! Hello!"
+    ],
+    "audio": "c1"
+  },
+  "scenes": ["s1", "s2", "s3", "s4"],
+  "sticker": "sticker",
+  "parentTips": [
+    "这一单元要学会 5 个文具词，和一句 I have a …（我有……）。",
+    "容易错的音：schoolbag 的 /sk/ 别读成「斯科」；have 的 /v/ 要咬唇。",
+    "家里顺手练：拿起孩子的文具，问 What's this? 让他答 It's a pencil. 或直接说 I have a pencil."
+  ]
+}

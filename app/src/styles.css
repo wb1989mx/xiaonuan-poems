@@ -1175,3 +1175,389 @@ body {
 .shelf-mask.en {
   background: linear-gradient(180deg, rgba(255, 233, 201, 0) 42%, rgba(196, 116, 58, 0.52) 100%);
 }
+
+/* ========== 英语：单元主页 ========== */
+.en-unitno {
+  font-family: 'Andika', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: var(--moss);
+  margin-bottom: 6px;
+}
+
+.home-title.en {
+  font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 64px;
+  letter-spacing: 2px;
+  line-height: 1.05;
+}
+
+.home-lead.en {
+  font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.act.listen { background: #eef5f6; }
+.act.chant { background: #f6f1e2; }
+.act.words { background: #fff4e2; }
+
+.en-parent {
+  position: absolute;
+  right: 30px;
+  bottom: 28px;
+  z-index: 8;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2px solid rgba(181, 113, 74, 0.3);
+  background: rgba(255, 250, 242, 0.92);
+  color: var(--ochre);
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.en-tips-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(62, 50, 41, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.en-tips {
+  width: 620px;
+  background: var(--paper);
+  border-radius: 24px;
+  padding: 30px 34px 26px;
+  box-shadow: 0 18px 40px rgba(62, 50, 41, 0.3);
+}
+
+.en-tips-head {
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.en-tips p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #5b4a3c;
+  margin: 0 0 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.en-tips-no {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: #7a5636;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  margin-top: 4px;
+}
+
+/* ========== 英语：听一听 ========== */
+.line-list.en { gap: 10px; }
+
+.en-line-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.en-line-row .idx {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: #7a5636;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.en-text {
+  font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 30px;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+}
+
+.en-zh-inline {
+  font-size: 14px;
+  color: #a08b78;
+  letter-spacing: 1px;
+}
+
+.en-line-row.active {
+  background: #fff3df;
+  border-color: rgba(246, 169, 107, 0.55);
+}
+
+/* ========== 英语：认一认 ========== */
+.en-word-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 18px;
+  padding: 18px 6px 4px;
+}
+
+.en-word-card {
+  position: relative;
+  border: 2px solid rgba(181, 113, 74, 0.14);
+  border-radius: 22px;
+  background: #fffaf2;
+  box-shadow: 0 6px 16px rgba(120, 88, 58, 0.13);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px;
+  font-family: inherit;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.en-word-card img {
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+}
+
+.en-word {
+  font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 34px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.en-word .cap { color: var(--orange); }
+
+.en-ipa {
+  font-size: 13px;
+  color: #a08b78;
+  font-family: 'Andika', 'Segoe UI', sans-serif;
+}
+
+.en-word-card .en-zh {
+  font-size: 14px;
+  color: var(--ochre);
+}
+
+.en-word-card.active {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+}
+
+/* ========== 英语：唱一唱 ========== */
+.en-chant-page { background: var(--paper); }
+
+.en-chant-sheet {
+  position: absolute;
+  left: 40px;
+  top: 30px;
+  bottom: 30px;
+  width: 640px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 34px 22px;
+  background: rgba(255, 247, 236, 0.95);
+  border: 1px solid rgba(181, 113, 74, 0.16);
+  border-radius: 24px;
+  box-shadow: 0 14px 34px rgba(120, 88, 58, 0.16);
+}
+
+.en-beats {
+  display: flex;
+  gap: 14px;
+  padding: 10px 6px 14px;
+}
+
+.en-beats span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sun);
+  opacity: 0.5;
+}
+
+.en-beats.on span {
+  animation: beat 1.1s ease-in-out infinite;
+}
+
+.en-beats.on span:nth-child(2) { animation-delay: 0.275s; }
+.en-beats.on span:nth-child(3) { animation-delay: 0.55s; }
+.en-beats.on span:nth-child(4) { animation-delay: 0.825s; }
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  40% { transform: scale(1.5); opacity: 1; }
+}
+
+.en-chant-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.en-chant-row {
+  font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 34px;
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: left;
+  padding: 8px 16px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.en-chant-row.active {
+  background: #fff3df;
+  border-color: rgba(246, 169, 107, 0.5);
+}
+
+/* ========== 英语：玩一玩 ========== */
+.en-choice-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 24px 40px 10px;
+}
+
+.en-choice {
+  border: 3px solid rgba(181, 113, 74, 0.14);
+  border-radius: 26px;
+  background: #fffaf2;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(120, 88, 58, 0.14);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.en-choice img { width: 78%; max-height: 78%; object-fit: contain; }
+
+.en-choice.ok { border-color: var(--moss); transform: scale(0.98); }
+
+.en-choice.bad { animation: shake 0.42s ease; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-9px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+
+.en-match {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 20px 90px 10px;
+}
+
+.en-match-col {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.en-match-img {
+  border: 3px solid rgba(181, 113, 74, 0.14);
+  border-radius: 20px;
+  background: #fffaf2;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.en-match-img img { height: 84%; object-fit: contain; }
+
+.en-match-img.sel { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(246, 169, 107, 0.25); }
+
+.en-match-word {
+  border: 3px solid rgba(181, 113, 74, 0.14);
+  border-radius: 20px;
+  background: #fffaf2;
+  cursor: pointer;
+  font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 32px;
+  color: var(--ink);
+}
+
+.en-match-img.done, .en-match-word.done {
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.en-match-word.bad { animation: shake 0.42s ease; }
+
+/* 英语词卡都是白底图，乘到纸底上就不出现白方块 */
+.en-word-card img,
+.en-choice img,
+.en-match-img img {
+  mix-blend-mode: multiply;
+}
+
+/* 单元卡带上场景图 */
+.en-card {
+  padding: 0;
+  overflow: hidden;
+  display: block;
+}
+
+.en-thumb {
+  width: 100%;
+  height: 58%;
+  object-fit: cover;
+  display: block;
+}
+
+.en-card-body {
+  height: 42%;
+  padding: 12px 22px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.en-card .en-title { font-size: 34px; }
+.en-card .en-words { margin-top: 2px; }
+
+/* 单元主页：左侧遮罩收窄，让小鹿露出来 */
+.home.en::after {
+  background: linear-gradient(105deg, rgba(255, 247, 236, 0.93) 0%, rgba(255, 247, 236, 0.6) 30%, rgba(255, 247, 236, 0) 58%);
+}
+
+/* 单元主页：把场景轻微推近并右移，让小鹿避开左侧文字区 */
+.home.en {
+  background-size: 116%;
+  background-position: 26% 42%;
+}

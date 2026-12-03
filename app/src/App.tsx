@@ -13,6 +13,13 @@ import { Done } from './pages/Done'
 import { Stickers } from './pages/Stickers'
 import { Shelf } from './pages/Shelf'
 import { EnLibrary } from './pages/en/EnLibrary'
+import { EnHome } from './pages/en/EnHome'
+import { EnListen } from './pages/en/EnListen'
+import { EnChant } from './pages/en/EnChant'
+import { EnWords } from './pages/en/EnWords'
+import { EnPlay } from './pages/en/EnPlay'
+import { EnDone } from './pages/en/EnDone'
+import { findUnit } from './content/en'
 
 function Body() {
   const segs = useRoute()
@@ -21,7 +28,33 @@ function Body() {
   if (!head) return <Shelf />
   if (head === 'poem') return <Library />
   if (head === 'stickers') return <Stickers />
-  if (head === 'en') return <EnLibrary />
+
+  if (head === 'en') {
+    if (!id) return <EnLibrary />
+    const unit = findUnit(id)
+    if (!unit) {
+      return (
+        <div className="page" style={{ alignItems: 'center', justifyContent: 'center' }}>
+          <Chrome backTo="/en" />
+          <div className="lib-sub">没找到这个单元</div>
+        </div>
+      )
+    }
+    switch (leaf) {
+      case 'listen':
+        return <EnListen unit={unit} />
+      case 'chant':
+        return <EnChant unit={unit} />
+      case 'words':
+        return <EnWords unit={unit} />
+      case 'play':
+        return <EnPlay unit={unit} />
+      case 'done':
+        return <EnDone unit={unit} />
+      default:
+        return <EnHome unit={unit} />
+    }
+  }
 
   if (head === 'p') {
     const poem = findPoem(id)

@@ -1,4 +1,4 @@
-import { units } from '../../content/en'
+import { units, enScene } from '../../content/en'
 import { enIsFinished, enFinishedCount } from '../../lib/progress'
 import { go } from '../../lib/router'
 import { Chrome } from '../../components/Frame'
@@ -29,10 +29,13 @@ export function EnLibrary() {
         <div className="en-grid">
           {units.map((u) => (
             <button key={u.id} className="en-card" onClick={() => go(`/en/${u.id}`)}>
-              <div className="en-no">{u.unitNo === 0 ? 'Starter' : `Unit ${u.unitNo}`}</div>
-              <div className="en-title">{u.title}</div>
-              <div className="en-zh">{u.zhTitle}</div>
-              <div className="en-words">{u.words.length} 个词</div>
+              <img className="en-thumb" src={enScene(u, 0)} alt={u.title} />
+              <div className="en-card-body">
+                <div className="en-no">{u.unitNo === 0 ? 'Starter' : `Unit ${u.unitNo}`}</div>
+                <div className="en-title">{u.title}</div>
+                <div className="en-zh">{u.zhTitle}</div>
+                <div className="en-words">{u.words.length} 个词</div>
+              </div>
               {enIsFinished(u.id) && <div className="done">★</div>}
             </button>
           ))}
