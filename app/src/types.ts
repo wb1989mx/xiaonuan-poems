@@ -25,3 +25,38 @@ export interface Poem {
   sticker: string
   groups?: LineGroup[]
 }
+
+/* ---------- 英语模块（M7 起）与诗词并行，不改动上面的 Poem ---------- */
+
+export interface EnWord {
+  word: string   // apple
+  ipa: string    // ˈæpl
+  zh: string     // 苹果
+  img: string    // word-01
+  audio: string  // w1
+}
+
+export interface EnLine {
+  text: string   // Hello! I'm Nuan.
+  zh: string     // 你好！我是小暖。
+  audio: string  // l1
+}
+
+export interface EnChant {
+  lines: number[]     // 指 lines 里哪几句组成 chant
+  audioFull: string
+}
+
+export interface EnUnit {
+  id: string        // E1U1
+  unitNo: number    // 1
+  title: string     // Hello!
+  zhTitle: string   // 你好！
+  lead: string      // 先听一句
+  words: EnWord[]
+  lines: EnLine[]
+  chant?: EnChant
+  scenes: string[]  // s1..s4
+  sticker: string
+  parentTips: string[]
+}

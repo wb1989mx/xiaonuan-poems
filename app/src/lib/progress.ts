@@ -53,3 +53,58 @@ export function finishedCount(): number {
 export function stickerCount(): number {
   return read().stickers.length
 }
+
+/* ---------- 英语模块：独立键，与诗词互不影响 ---------- */
+const EN_KEY = 'en-book-v1'
+
+interface EnProgress {
+  finished: string[]
+  stickers: string[]
+}
+
+function readEn(): EnProgress {
+  try {
+    const raw = localStorage.getItem(EN_KEY)
+    if (raw) {
+      const p = JSON.parse(raw) as EnProgress
+      return {
+        finished: Array.isArray(p.finished) ? p.finished : [],
+        stickers: Array.isArray(p.stickers) ? p.stickers : [],
+      }
+    }
+  } catch {
+    /* 同上，静默降级 */
+  }
+  return { finished: [], stickers: [] }
+}
+
+function writeEn(p: EnProgress): void {
+  try {
+    localStorage.setItem(EN_KEY, JSON.stringify(p))
+  } catch {
+    /* 同上 */
+  }
+}
+
+export function enIsFinished(id: string): boolean {
+  return readEn().finished.includes(id)
+}
+
+export function enHasSticker(id: string): boolean {
+  return readEn().stickers.includes(id)
+}
+
+export function enMarkFinished(id: string): void {
+  const p = readEn()
+  if (!p.finished.includes(id)) p.finished.push(id)
+  if (!p.stickers.includes(id)) p.stickers.push(id)
+  writeEn(p)
+}
+
+export function enFinishedCount(): number {
+  return readEn().finished.length
+}
+
+export function enStickerCount(): number {
+  return readEn().stickers.length
+}

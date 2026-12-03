@@ -11,13 +11,17 @@ import { Talk } from './pages/Talk'
 import { Play } from './pages/Play'
 import { Done } from './pages/Done'
 import { Stickers } from './pages/Stickers'
+import { Shelf } from './pages/Shelf'
+import { EnLibrary } from './pages/en/EnLibrary'
 
 function Body() {
   const segs = useRoute()
   const [head, id, leaf] = segs
 
-  if (!head) return <Library />
+  if (!head) return <Shelf />
+  if (head === 'poem') return <Library />
   if (head === 'stickers') return <Stickers />
+  if (head === 'en') return <EnLibrary />
 
   if (head === 'p') {
     const poem = findPoem(id)

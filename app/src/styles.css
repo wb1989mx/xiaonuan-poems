@@ -956,3 +956,222 @@ body {
 /* 长诗：讲一讲左侧整首缩排 */
 .talk-card .poem.compact { font-size: 25px; line-height: 1.5; letter-spacing: 3px; }
 .talk-card .poem.compact small { font-size: 13px; margin-top: 0; }
+
+/* ========== 书架（M7）：`#/` 两个房间 ========== */
+.shelf-page { padding: 26px 34px 24px; }
+
+.shelf-head {
+  padding: 54px 6px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.shelf-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  padding: 18px 6px 0;
+  min-height: 0;
+}
+
+.shelf-card {
+  position: relative;
+  border: none;
+  padding: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #efe3d2;
+  box-shadow: 0 8px 22px rgba(120, 88, 58, 0.2);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.shelf-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(120, 88, 58, 0.26); }
+.shelf-card:active { transform: translateY(0); }
+
+.shelf-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shelf-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(62, 50, 41, 0) 38%, rgba(52, 40, 30, 0.72) 100%);
+}
+
+/* 英语卡还没配图，先用三枚字母当画面 */
+.shelf-abc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  gap: 10px;
+  padding: 0 46px 96px;
+  background: linear-gradient(150deg, #ffe9c9 0%, #ffd7a4 46%, #f7bd86 100%);
+}
+
+.shelf-abc span {
+  font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 108px;
+  line-height: 1;
+  color: #fffaf2;
+  text-shadow: 0 6px 0 rgba(181, 113, 74, 0.28);
+  transform: rotate(-4deg);
+}
+
+.shelf-abc span:nth-child(2) { transform: rotate(3deg) translateY(-14px); }
+.shelf-abc span:nth-child(3) { transform: rotate(-2deg) translateY(6px); }
+
+.shelf-text {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 26px;
+  text-align: left;
+  color: #fffaf2;
+}
+
+.shelf-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.9);
+  color: var(--ochre);
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.shelf-name {
+  margin-top: 10px;
+  font-size: 32px;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 8px rgba(52, 40, 30, 0.4);
+}
+
+.shelf-meta {
+  margin-top: 6px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.shelf-foot {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0 0;
+}
+
+.shelf-sticker {
+  border: 1px solid rgba(181, 113, 74, 0.3);
+  background: rgba(255, 250, 242, 0.86);
+  color: var(--ochre);
+  border-radius: 999px;
+  padding: 9px 26px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ========== 英语单元库 ========== */
+.en-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 20px;
+  padding: 20px 6px 6px;
+}
+
+.en-card {
+  position: relative;
+  border: 2px solid rgba(181, 113, 74, 0.14);
+  border-radius: 22px;
+  background: #fffaf2;
+  box-shadow: 0 6px 16px rgba(120, 88, 58, 0.14);
+  cursor: pointer;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  text-align: left;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.en-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(120, 88, 58, 0.2); }
+
+.en-no {
+  font-family: 'Andika', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--moss);
+}
+
+.en-title {
+  font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 40px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.en-zh {
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--ochre);
+}
+
+.en-words {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #a08b78;
+}
+
+.en-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.en-empty-mark {
+  font-family: 'Andika', 'Trebuchet MS', sans-serif;
+  font-size: 120px;
+  line-height: 1;
+  color: rgba(246, 169, 107, 0.55);
+}
+
+.en-empty-text {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: var(--ochre);
+}
+
+/* 贴纸册的双页签 */
+.pager-btn.wide {
+  width: auto;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.pager-btn.on {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fffaf2;
+}
+
+/* 英语卡：暖橙底上压浅一层，别压成褐色 */
+.shelf-mask.en {
+  background: linear-gradient(180deg, rgba(255, 233, 201, 0) 42%, rgba(196, 116, 58, 0.52) 100%);
+}
