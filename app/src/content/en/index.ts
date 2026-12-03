@@ -14,6 +14,11 @@ export function findUnit(id: string | undefined): EnUnit | undefined {
   return units.find((u) => u.id === id)
 }
 
+/** 单元号：Starter 单元（unitNo 0）不写 Unit 0 */
+export function enUnitLabel(unit: EnUnit): string {
+  return unit.unitNo === 0 ? 'Starter' : `Unit ${unit.unitNo}`
+}
+
 /** 英语素材：public/assets/en/{id}/... */
 export function enUrl(unit: EnUnit, file: string): string {
   return `${import.meta.env.BASE_URL}assets/en/${unit.id}/${file}`

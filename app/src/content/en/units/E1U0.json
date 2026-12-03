@@ -1,0 +1,38 @@
+{
+  "id": "E1U0",
+  "unitNo": 0,
+  "title": "Hello!",
+  "zhTitle": "你好",
+  "lead": "Good morning!",
+  "words": [
+    { "word": "hello", "ipa": "həˈləʊ", "zh": "你好", "img": "w1", "audio": "w1" },
+    { "word": "goodbye", "ipa": "ˌɡʊdˈbaɪ", "zh": "再见", "img": "w2", "audio": "w2" },
+    { "word": "morning", "ipa": "ˈmɔːnɪŋ", "zh": "早上", "img": "w3", "audio": "w3" },
+    { "word": "name", "ipa": "neɪm", "zh": "名字", "img": "w4", "audio": "w4" }
+  ],
+  "lines": [
+    { "text": "Good morning!", "zh": "早上好！", "audio": "l1" },
+    { "text": "I'm Miss Wu.", "zh": "我是吴老师。", "audio": "l2" },
+    { "text": "What's your name?", "zh": "你叫什么名字？", "audio": "l3" },
+    { "text": "My name is Bill.", "zh": "我叫比尔。", "audio": "l4" },
+    { "text": "Goodbye!", "zh": "再见！", "audio": "l5" }
+  ],
+  "chant": {
+    "lines": [
+      "Good morning!",
+      "I'm Miss Wu.",
+      "What's your name?",
+      "My name is Bill.",
+      "Good afternoon!",
+      "Goodbye, Bill!"
+    ],
+    "audio": "cf"
+  },
+  "scenes": ["s1", "s2", "s3", "s4"],
+  "sticker": "sticker",
+  "parentTips": [
+    "Starter 是问候单元，教材没有单词表，这里的四张卡是 hello、goodbye、morning、name 四个最常出现的词。",
+    "容易错的音：morning 结尾是后鼻音 /ŋ/，别读成「morning-恩」；What's your name? 是特殊疑问句，句末要降调。",
+    "家里顺手练：早上出门说 Good morning，分别时说 Goodbye，问名字用 What's your name?"
+  ]
+}

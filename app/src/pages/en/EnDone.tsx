@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import type { EnUnit } from '../../types'
-import { enAudio, enSticker } from '../../content/en'
+import { enAudio, enSticker, enUnitLabel } from '../../content/en'
 import { playAudio } from '../../lib/audio'
 import { enMarkFinished } from '../../lib/progress'
 import { go } from '../../lib/router'
@@ -21,7 +21,7 @@ export function EnDone({ unit }: { unit: EnUnit }) {
         <img src={enSticker(unit)} alt={`${unit.title} 贴纸`} />
       </div>
       <h2>又学会一个单元</h2>
-      <p>Unit {unit.unitNo}《{unit.title}》的贴纸已经收进贴纸册了</p>
+      <p>{enUnitLabel(unit)}《{unit.title}》的贴纸已经收进贴纸册了</p>
 
       <div className="done-actions">
         <button className="btn" onClick={() => go('/stickers')}>看贴纸册</button>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { EnUnit } from '../../types'
-import { enScene } from '../../content/en'
+import { enScene, enUnitLabel } from '../../content/en'
 import { go } from '../../lib/router'
 import { Chrome } from '../../components/Frame'
 
@@ -24,7 +24,7 @@ export function EnHome({ unit }: { unit: EnUnit }) {
 
       <div className="home-inner">
         <div>
-          <div className="en-unitno">Unit {unit.unitNo}</div>
+          <div className="en-unitno">{enUnitLabel(unit)}</div>
           <div className="home-title en">{unit.title}</div>
           <div className="home-meta">{unit.zhTitle}</div>
           <div className="home-lead en">

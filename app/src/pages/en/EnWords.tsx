@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { EnUnit } from '../../types'
-import { enAudio, enWordImg } from '../../content/en'
+import { enAudio, enWordImg, enUnitLabel } from '../../content/en'
 import { playAudio, stopAudio } from '../../lib/audio'
 import { go } from '../../lib/router'
 import { Chrome } from '../../components/Frame'
@@ -41,11 +41,11 @@ export function EnWords({ unit }: { unit: EnUnit }) {
           <div className="lib-sub">点一张卡，读一个词</div>
         </div>
         <div className="lib-right">
-          <div className="lib-sub">Unit {unit.unitNo} · {unit.title}</div>
+          <div className="lib-sub">{enUnitLabel(unit)} · {unit.title}</div>
         </div>
       </div>
 
-      <div className={`en-word-grid ${unit.words.length > 6 ? 'many' : ''}`}>
+      <div className={`en-word-grid ${unit.words.length === 4 ? 'four' : ''} ${unit.words.length > 6 ? 'many' : ''}`}>
         {unit.words.map((w, i) => (
           <button
             key={w.word}

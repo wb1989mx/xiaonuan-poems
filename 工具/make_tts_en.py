@@ -34,6 +34,26 @@ SR = 48000
 
 UNITS = [
     dict(
+        id="E1U0",
+        unitNo=0,
+        words=["hello", "goodbye", "morning", "name"],
+        lines=[
+            "Good morning!",
+            "I'm Miss Wu.",
+            "What's your name?",
+            "My name is Bill.",
+            "Goodbye!",
+        ],
+        chant=[
+            "Good morning!",
+            "I'm Miss Wu.",
+            "What's your name?",
+            "My name is Bill.",
+            "Good afternoon!",
+            "Goodbye, Bill!",
+        ],
+    ),
+    dict(
         id="E1U1",
         unitNo=1,
         words=["book", "ruler", "pencil", "schoolbag", "teacher"],

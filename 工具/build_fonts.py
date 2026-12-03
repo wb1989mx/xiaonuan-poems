@@ -11,6 +11,8 @@
 字体源：
     C:\\Users\\win\\tools\\fonts\\wenkai.ttf      （霞鹜文楷 Lite Regular，OFL）
     C:\\Users\\win\\tools\\fonts\\shs-bold.otf    （思源宋体 SC Bold，OFL）
+    C:\\Users\\win\\tools\\fonts\\andika-reg.woff  （Andika Regular，SIL OFL，英语模块）
+    C:\\Users\\win\\tools\\fonts\\andika-bold.woff （Andika Bold，SIL OFL，英语模块）
 """
 
 import os
@@ -26,6 +28,8 @@ OUT = os.path.join(SRC, "assets", "fonts")
 SOURCES = [
     (r"C:\Users\win\tools\fonts\wenkai.ttf", "wenkai.woff2"),
     (r"C:\Users\win\tools\fonts\shs-bold.otf", "serif-bold.woff2"),
+    (r"C:\Users\win\tools\fonts\andika-reg.woff", "andika.woff2"),
+    (r"C:\Users\win\tools\fonts\andika-bold.woff", "andika-bold.woff2"),
 ]
 
 EXTRA = (
@@ -33,6 +37,8 @@ EXTRA = (
     + "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü"
     + "，。、；：？！“”‘’（）《》〈〉…·—～－　％＃＠"
     + "0123456789０１２３４５６７８９"
+    # 英语音标（词卡与认读页会用到）
+    + "æðŋθʃʒɑɒɔəɜɪʊʌɡːˈˌ"
 )
 
 TEXT_EXT = {".ts", ".tsx", ".json", ".css", ".html", ".md"}

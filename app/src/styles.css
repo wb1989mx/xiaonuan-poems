@@ -16,6 +16,22 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Andika';
+  src: url('./assets/fonts/andika.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Andika';
+  src: url('./assets/fonts/andika-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --paper: #fff7ec;
   --sun: #ffd79a;
@@ -1107,6 +1123,19 @@ body {
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
+/* 七个单元（含 Starter）：四列两行，卡片收一档 */
+.en-grid.seven {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.en-grid.seven .en-card { border-radius: 18px; }
+.en-grid.seven .en-card-body { padding: 8px 14px 12px; }
+.en-grid.seven .en-card .en-title { font-size: 26px; }
+.en-grid.seven .en-no { font-size: 12px; letter-spacing: 1px; }
+.en-grid.seven .en-zh { font-size: 13px; letter-spacing: 1px; }
+.en-grid.seven .en-words { font-size: 11px; }
+
 .en-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(120, 88, 58, 0.2); }
 
 .en-no {
@@ -1359,6 +1388,17 @@ body {
 .en-word-grid.many .en-word { font-size: 24px; }
 .en-word-grid.many .en-ipa { font-size: 11px; }
 .en-word-grid.many .en-word-card .en-zh { font-size: 12px; }
+
+/* 四词单元（Starter）：两行两列，图放大，卡片不拉成细高条 */
+.en-word-grid.four {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.en-word-grid.four .en-word-card { padding: 8px; gap: 0; }
+.en-word-grid.four .en-word-card img { width: 128px; height: 128px; }
+.en-word-grid.four .en-word { font-size: 34px; }
+.en-word-grid.four .en-ipa { font-size: 14px; }
 
 .en-word {
   font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
