@@ -47,6 +47,20 @@ UNITS = [
             "Hello! Hello! Hello!",
         ],
     ),
+    dict(
+        id="E1U2",
+        unitNo=2,
+        words=["face", "ear", "eye", "nose", "mouth"],
+        lines=["This is my ear.", "This is my eye.", "This is my nose.", "This is my mouth."],
+        chant=[
+            "Look at my eye.",
+            "Look at my ear.",
+            "Look at my nose.",
+            "Look at my mouth.",
+            "And my little face.",
+            "My little face.",
+        ],
+    ),
 ]
 
 

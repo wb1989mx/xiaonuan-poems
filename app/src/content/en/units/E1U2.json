@@ -1,0 +1,38 @@
+{
+  "id": "E1U2",
+  "unitNo": 2,
+  "title": "Face",
+  "zhTitle": "脸",
+  "lead": "This is my nose.",
+  "words": [
+    { "word": "face", "ipa": "feɪs", "zh": "脸", "img": "w1", "audio": "w1" },
+    { "word": "ear", "ipa": "ɪə", "zh": "耳朵", "img": "w2", "audio": "w2" },
+    { "word": "eye", "ipa": "aɪ", "zh": "眼睛", "img": "w3", "audio": "w3" },
+    { "word": "nose", "ipa": "nəʊz", "zh": "鼻子", "img": "w4", "audio": "w4" },
+    { "word": "mouth", "ipa": "maʊθ", "zh": "嘴巴", "img": "w5", "audio": "w5" }
+  ],
+  "lines": [
+    { "text": "This is my ear.", "zh": "这是我的耳朵。", "audio": "l1" },
+    { "text": "This is my eye.", "zh": "这是我的眼睛。", "audio": "l2" },
+    { "text": "This is my nose.", "zh": "这是我的鼻子。", "audio": "l3" },
+    { "text": "This is my mouth.", "zh": "这是我的嘴巴。", "audio": "l4" }
+  ],
+  "chant": {
+    "lines": [
+      "Look at my eye.",
+      "Look at my ear.",
+      "Look at my nose.",
+      "Look at my mouth.",
+      "And my little face.",
+      "My little face."
+    ],
+    "audio": "cf"
+  },
+  "scenes": ["s1", "s2", "s3", "s4"],
+  "sticker": "sticker",
+  "parentTips": [
+    "这一单元要学会脸上五个部位，和一句 This is my …（这是我的……）。",
+    "容易错的音：mouth 结尾是 /θ/，舌尖要轻轻伸出来；eye 是双元音 /aɪ/，别读成「爱」太短。",
+    "家里顺手练：对着镜子玩 Touch your nose.，家长说指令孩子摸，再换孩子说家长摸。"
+  ]
+}

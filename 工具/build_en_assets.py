@@ -46,6 +46,86 @@ def do_scenes(uid, out):
         print(f"  场景 {f}: {im.size[0]}x{im.size[1]} {kb:.0f}KB", "⚠超门禁" if kb * 1024 > SCENE_GATE else "")
 
 
+def whiten_bg(im, start=240, end=255):
+    """把接近白的底色推到纯白，乘到纸底上才不出现灰方块"""
+    im = im.convert("RGB")
+    px = im.load()
+    w, h = im.size
+    span = max(1, end - start)
+    for y in range(h):
+        for x in range(w):
+            r, g, b = px[x, y]
+            lum = max(r, g, b)
+            if lum <= start:
+                continue
+            t = (lum - start) / span
+            if t > 1:
+                t = 1.0
+            px[x, y] = (
+                round(r * (1 - t) + 255 * t),
+                round(g * (1 - t) + 255 * t),
+                round(b * (1 - t) + 255 * t),
+            )
+    return im
+
+
+def cut_bg(im, tol=30):
+    """从四边泛洪，把与边界连通的近白区域抠成透明，去掉纸底灰方块"""
+    from collections import deque
+    from PIL import ImageFilter
+    im = im.convert("RGB")
+    w, h = im.size
+    px = im.load()
+    thr = 255 - tol
+    seen = bytearray(w * h)
+    q = deque()
+
+    def white(i, j):
+        r, g, b = px[i, j]
+        return min(r, g, b) >= thr
+
+    for i in range(w):
+        for j in (0, h - 1):
+            if white(i, j) and not seen[j * w + i]:
+                seen[j * w + i] = 1
+                q.append((i, j))
+    for j in range(h):
+        for i in (0, w - 1):
+            if white(i, j) and not seen[j * w + i]:
+                seen[j * w + i] = 1
+                q.append((i, j))
+    while q:
+        i, j = q.popleft()
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ni, nj = i + di, j + dj
+            if 0 <= ni < w and 0 <= nj < h and not seen[nj * w + ni] and white(ni, nj):
+                seen[nj * w + ni] = 1
+                q.append((ni, nj))
+    alpha = Image.new("L", (w, h), 255)
+    ap = alpha.load()
+    for j in range(h):
+        row = j * w
+        for i in range(w):
+            if seen[row + i]:
+                ap[i, j] = 0
+    alpha = alpha.filter(ImageFilter.GaussianBlur(1.0))
+    out = im.convert("RGBA")
+    out.putalpha(alpha)
+    return out
+
+
+def fit_content(im, pad=0.08):
+    """按透明通道紧裁内容，再补成正方形，让每张词卡里的物件视觉大小接近"""
+    bbox = im.getchannel("A").getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    w, h = im.size
+    side = int(max(w, h) * (1 + pad * 2))
+    canvas = Image.new("RGBA", (side, side), (255, 255, 255, 0))
+    canvas.paste(im, ((side - w) // 2, (side - h) // 2))
+    return canvas.resize((WORD_SIZE, WORD_SIZE), Image.LANCZOS)
+
+
 def do_words(uid, out, count):
     src = os.path.join(SRC, uid, "词卡", "sheet.png")
     im = Image.open(src).convert("RGB")
@@ -58,8 +138,12 @@ def do_words(uid, out, count):
         side = min(cw, ch)
         tile = tile.crop(((cw - side) // 2, (ch - side) // 2, (cw + side) // 2, (ch + side) // 2))
         tile = tile.resize((WORD_SIZE, WORD_SIZE), Image.LANCZOS)
+        tile = whiten_bg(tile)
+        tile = cut_bg(tile)
+        tile = fit_content(tile)
         dst = os.path.join(out, f"w{i + 1}.webp")
-        kb = save_webp(tile, dst, WORD_Q)
+        tile.save(dst, "WEBP", quality=WORD_Q, method=6)
+        kb = os.path.getsize(dst) / 1024
         print(f"  词卡 w{i + 1}: {kb:.0f}KB")
 
 
