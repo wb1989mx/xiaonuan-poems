@@ -24,13 +24,21 @@ PIPER_MODEL = r"C:\Users\win\tools\piper\en_US-lessac-medium.onnx"
 
 VOICES = {
     "uk_child": "en-GB-MaisieNeural",
+    "uk_libby": "en-GB-LibbyNeural",
     "us_child": "en-US-AnaNeural",
 }
-VOICE_KEY = "uk_child"     # ← 想切回美音把这里改成 "us_child"
+VOICE_KEY = "uk_libby"     # 女声 Libby：吐字最稳、词尾完整；童声 Maisie 吞尾音，已弃用
 
-WORD_RATE = "-15%"         # 单词更慢
-LINE_RATE = "-10%"
+WORD_RATE = "-12%"         # 单词：比原速慢一点，但不拖到变调
+LINE_RATE = "-5%"          # 句子：接近自然朗读
 SR = 48000
+
+# 静音裁剪与补白：单词前后各留一点，孩子听清起音与收尾
+TRIM_THR = 0.010
+PAD_WORD = (0.14, 0.34)
+PAD_LINE = (0.18, 0.45)
+TARGET_DB = -16.0
+PEAK_DB = -1.5
 
 UNITS = [
     dict(
@@ -168,21 +176,50 @@ def write_wav(p, x):
         w.writeframes(a.tobytes())
 
 
-def normalize(p, target_db=-18.0, peak_db=-3.0):
-    a = read_wav(p)
-    x = a / 32768.0
+def trim(x, thr=TRIM_THR):
+    """裁掉首尾静音（含 20ms 余量），返回有声段"""
+    idx = np.where(np.abs(x) > thr)[0]
+    if len(idx) == 0:
+        return x
+    a = max(0, idx[0] - int(SR * 0.02))
+    b = min(len(x), idx[-1] + int(SR * 0.02))
+    return x[a:b]
+
+
+def pad(x, head, tail):
+    return np.concatenate([np.zeros(int(SR * head)), x, np.zeros(int(SR * tail))])
+
+
+def normalize(x, target_db=TARGET_DB, peak_db=PEAK_DB):
+    """按有声段算响度，整体提上去；个别尖峰用 tanh 软限幅收住，不靠压低整段"""
+    x = np.asarray(x, dtype=np.float64)
     if len(x) == 0:
-        return
-    rms = np.sqrt(np.mean(x ** 2))
-    if rms < 1e-5:
-        print("    [警告] 采样几乎全零", os.path.basename(p))
-        return
-    gain = 10 ** (target_db / 20) / rms
-    peak = float(np.max(np.abs(x)))
-    if peak * gain > 10 ** (peak_db / 20):
-        gain = 10 ** (peak_db / 20) / peak
-    if abs(gain - 1.0) > 0.02:
-        write_wav(p, x * gain)
+        return x
+    act = x[np.abs(x) > TRIM_THR]
+    if len(act) < 32:
+        print("    [警告] 采样几乎全零")
+        return x
+    rms = np.sqrt(np.mean(act ** 2))
+    y = x * (10 ** (target_db / 20) / rms)
+    lim = 10 ** (peak_db / 20)
+    peak = float(np.max(np.abs(y)))
+    if peak > lim:
+        y = np.tanh(y / lim) * lim
+    return np.clip(y, -1.0, 1.0)
+
+
+def finish(wav_path, head, tail):
+    """裁静音 → 补白 → 按有声段归一到 -16 dBFS"""
+    with wave.open(wav_path, "rb") as w:
+        sr, sw, n = w.getframerate(), w.getsampwidth(), w.getnframes()
+        raw = w.readframes(n)
+    if sw != 2:
+        raise RuntimeError(f"位深不是 16bit: {sw}")
+    x = np.frombuffer(raw, dtype="<i2").astype(np.float64) / 32768.0
+    x = trim(x)
+    x = normalize(x)
+    x = pad(x, head, tail)
+    write_wav(wav_path, x)
 
 
 async def edge_line(text, voice, rate, mp3):
@@ -204,10 +241,11 @@ def piper_line(text, wav_path):
     os.remove(raw)
 
 
-def synth(text, wav_path, rate, force_piper=False):
+def synth(text, wav_path, rate, force_piper=False, head=0.18, tail=0.45):
     mp3 = wav_path + ".mp3"
     if force_piper:
         piper_line(text, wav_path)
+        finish(wav_path, head, tail)
         return "piper"
     try:
         asyncio.run(edge_line(text, VOICES[VOICE_KEY], rate, mp3))
@@ -215,30 +253,27 @@ def synth(text, wav_path, rate, force_piper=False):
             raise RuntimeError("产物过小")
         to_wav(mp3, wav_path)
         os.remove(mp3)
+        finish(wav_path, head, tail)
         return "edge"
     except Exception as e:
         print(f"    edge 失败({e})，回退 piper")
         if os.path.exists(mp3):
             os.remove(mp3)
         piper_line(text, wav_path)
+        finish(wav_path, head, tail)
         return "piper"
 
 
 def to_m4a(src, dst):
-    ff(["-i", src, "-c:a", "aac", "-b:a", "96k", "-ac", "1", "-ar", str(SR), dst])
+    ff(["-i", src, "-c:a", "aac", "-b:a", "128k", "-ac", "1", "-ar", str(SR), dst])
 
 
 GAP_C, HEAD_C, TAIL_C = 0.5, 0.4, 0.7
 
 
-def build_full(parts, out):
-    """把逐句 wav 拼成一段，句间 GAP_C，首尾各留一点"""
-    gap = np.zeros(int(SR * GAP_C))
-    chunks = [np.zeros(int(SR * HEAD_C))]
-    for i, p in enumerate(parts):
-        chunks.append(read_wav(p) / 32768.0)
-        chunks.append(np.zeros(int(SR * TAIL_C)) if i == len(parts) - 1 else gap)
-    write_wav(out, np.concatenate(chunks))
+def build_full(text, out, rate=LINE_RATE):
+    """整首 chant 一次合成：段内语调连贯，不再一句一拼"""
+    synth(text, out, rate, head=0.30, tail=0.60)
 
 
 def dur(p):
@@ -270,14 +305,15 @@ def main():
         for key, text, rate in jobs:
             wav = os.path.join(d, f"{key}.wav")
             if text is None:
-                build_full([os.path.join(d, f"c{i}.wav") for i in range(1, len(u["chant"]) + 1)], wav)
-                print(f"  {u['id']} {key:3s} {dur(wav):5.2f}s  整首 chant 拼接")
+                full = " ".join(u["chant"])
+                build_full(full, wav)
+                engines.add("edge")
+                print(f"  {u['id']} {key:3s} {dur(wav):5.2f}s  整首 chant 整段合成")
             elif force or not os.path.exists(wav) or os.path.getsize(wav) < 8000:
-                engines.add(synth(text, wav, rate, use_piper))
+                head, tail = PAD_WORD if key.startswith("w") else PAD_LINE
+                engines.add(synth(text, wav, rate, use_piper, head, tail))
             else:
                 engines.add("已有")
-            if text is not None:
-                normalize(wav)
             to_m4a(wav, os.path.join(o, f"{key}.m4a"))
             total += dur(wav)
             if text is not None:
