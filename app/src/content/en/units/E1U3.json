@@ -1,0 +1,38 @@
+{
+  "id": "E1U3",
+  "unitNo": 3,
+  "title": "Animals",
+  "zhTitle": "动物",
+  "lead": "What's this? It's a cat.",
+  "words": [
+    { "word": "dog", "ipa": "dɒɡ", "zh": "狗", "img": "w1", "audio": "w1" },
+    { "word": "bird", "ipa": "bɜːd", "zh": "鸟", "img": "w2", "audio": "w2" },
+    { "word": "tiger", "ipa": "ˈtaɪɡə", "zh": "老虎", "img": "w3", "audio": "w3" },
+    { "word": "monkey", "ipa": "ˈmʌŋki", "zh": "猴子", "img": "w4", "audio": "w4" },
+    { "word": "cat", "ipa": "kæt", "zh": "猫", "img": "w5", "audio": "w5" }
+  ],
+  "lines": [
+    { "text": "What's this?", "zh": "这是什么？", "audio": "l1" },
+    { "text": "It's a tiger.", "zh": "这是一只老虎。", "audio": "l2" },
+    { "text": "It's a cat.", "zh": "这是一只猫。", "audio": "l3" },
+    { "text": "Act like a monkey.", "zh": "学学猴子的样子。", "audio": "l4" }
+  ],
+  "chant": {
+    "lines": [
+      "Cat, cat, what do you see?",
+      "I see a dog looking at me.",
+      "Dog, dog, what do you see?",
+      "I see a bird looking at me.",
+      "Bird, bird, what do you see?",
+      "I see a monkey looking at me."
+    ],
+    "audio": "cf"
+  },
+  "scenes": ["s1", "s2", "s3", "s4"],
+  "sticker": "sticker",
+  "parentTips": [
+    "这一单元五个动物词，加一句问答：What's this? —— It's a …（这是什么？这是……）。",
+    "注意 bird 里的 /ɜː/ 别卷舌太重，tiger 重音在前一个音节，monkey 结尾是 /ki/ 不是 /kiː/。",
+    "家里顺手练：家长说 Act like a monkey/dog/cat，孩子做动作；反过来孩子说，家长做。"
+  ]
+}

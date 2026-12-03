@@ -61,6 +61,20 @@ UNITS = [
             "My little face.",
         ],
     ),
+    dict(
+        id="E1U3",
+        unitNo=3,
+        words=["dog", "bird", "tiger", "monkey", "cat"],
+        lines=["What's this?", "It's a tiger.", "It's a cat.", "Act like a monkey."],
+        chant=[
+            "Cat, cat, what do you see?",
+            "I see a dog looking at me.",
+            "Dog, dog, what do you see?",
+            "I see a bird looking at me.",
+            "Bird, bird, what do you see?",
+            "I see a monkey looking at me.",
+        ],
+    ),
 ]
 
 
