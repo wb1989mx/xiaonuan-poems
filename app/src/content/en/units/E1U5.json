@@ -1,0 +1,37 @@
+{
+  "id": "E1U5",
+  "unitNo": 5,
+  "title": "Colours",
+  "zhTitle": "颜色",
+  "lead": "What colour is it? It's yellow.",
+  "words": [
+    { "word": "black", "ipa": "blæk", "zh": "黑色", "img": "w1", "audio": "w1" },
+    { "word": "yellow", "ipa": "ˈjeləʊ", "zh": "黄色", "img": "w2", "audio": "w2" },
+    { "word": "blue", "ipa": "bluː", "zh": "蓝色", "img": "w3", "audio": "w3" },
+    { "word": "red", "ipa": "red", "zh": "红色", "img": "w4", "audio": "w4" },
+    { "word": "green", "ipa": "ɡriːn", "zh": "绿色", "img": "w5", "audio": "w5" }
+  ],
+  "lines": [
+    { "text": "What colour is it?", "zh": "它是什么颜色的？", "audio": "l1" },
+    { "text": "It's yellow.", "zh": "是黄色的。", "audio": "l2" },
+    { "text": "It's red.", "zh": "是红色的。", "audio": "l3" },
+    { "text": "Show me green.", "zh": "给我看看绿色。", "audio": "l4" }
+  ],
+  "chant": {
+    "lines": [
+      "Red, red, I like red.",
+      "Yellow, yellow, I like yellow.",
+      "Black, black, I like black.",
+      "Blue, blue, I like blue.",
+      "Green, green, I like green."
+    ],
+    "audio": "cf"
+  },
+  "scenes": ["s1", "s2", "s3", "s4"],
+  "sticker": "sticker",
+  "parentTips": [
+    "这一单元五个颜色词，句子是 What colour is it? —— It's …。注意课本里 colour 是英式拼法，美式写作 color。",
+    "容易错的音：yellow 重音在前、结尾是 /əʊ/ 别吞掉；green 的 /ɡr/ 两个音要连着出；black 中间是 /æ/，嘴要张大。",
+    "家里顺手练：随手拿一件东西问 What colour is it?，或者玩 Show me something red——去找一件红色的东西。"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "E1U6",
+  "unitNo": 6,
+  "title": "Fruit",
+  "zhTitle": "水果",
+  "lead": "Do you like bananas? Yes, I do.",
+  "words": [
+    { "word": "apple", "ipa": "ˈæpl", "zh": "苹果", "img": "w1", "audio": "w1" },
+    { "word": "pear", "ipa": "peə", "zh": "梨", "img": "w2", "audio": "w2" },
+    { "word": "banana", "ipa": "bəˈnɑːnə", "zh": "香蕉", "img": "w3", "audio": "w3" },
+    { "word": "orange", "ipa": "ˈɒrɪndʒ", "zh": "橘子", "img": "w4", "audio": "w4" }
+  ],
+  "lines": [
+    { "text": "Do you like bananas?", "zh": "你喜欢香蕉吗？", "audio": "l1" },
+    { "text": "Yes, I do.", "zh": "是的，我喜欢。", "audio": "l2" },
+    { "text": "Do you like pears?", "zh": "你喜欢梨吗？", "audio": "l3" },
+    { "text": "No, I don't.", "zh": "不，我不喜欢。", "audio": "l4" },
+    { "text": "Show me an apple.", "zh": "给我看看一个苹果。", "audio": "l5" }
+  ],
+  "chant": {
+    "lines": [
+      "I like pears.",
+      "I like apples.",
+      "I like oranges.",
+      "I like bananas.",
+      "They are all good to eat."
+    ],
+    "audio": "cf"
+  },
+  "scenes": ["s1", "s2", "s3", "s4"],
+  "sticker": "sticker",
+  "parentTips": [
+    "这一单元四个水果词，问句是 Do you like …? 回答 Yes, I do. 或 No, I don't.，孩子只要会点头说 Yes, I do. 就算过关。",
+    "容易错的音：apple 结尾是 /l/，舌头要顶上去；banana 三个音节重音在中间；orange 开头是 /ɒ/，别读成「欧」。",
+    "家里顺手练：吃水果时问 Do you like bananas?，让孩子用 Yes, I do. / No, I don't. 回答；再玩 Show me an apple。"
+  ]
+}

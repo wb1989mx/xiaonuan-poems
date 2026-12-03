@@ -88,6 +88,32 @@ UNITS = [
             "Hooray!",
         ],
     ),
+    dict(
+        id="E1U5",
+        unitNo=5,
+        words=["black", "yellow", "blue", "red", "green"],
+        lines=["What colour is it?", "It's yellow.", "It's red.", "Show me green."],
+        chant=[
+            "Red, red, I like red.",
+            "Yellow, yellow, I like yellow.",
+            "Black, black, I like black.",
+            "Blue, blue, I like blue.",
+            "Green, green, I like green.",
+        ],
+    ),
+    dict(
+        id="E1U6",
+        unitNo=6,
+        words=["apple", "pear", "banana", "orange"],
+        lines=["Do you like bananas?", "Yes, I do.", "Do you like pears?", "No, I don't.", "Show me an apple."],
+        chant=[
+            "I like pears.",
+            "I like apples.",
+            "I like oranges.",
+            "I like bananas.",
+            "They are all good to eat.",
+        ],
+    ),
 ]
 
 

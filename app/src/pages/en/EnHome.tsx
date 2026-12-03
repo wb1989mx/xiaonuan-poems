@@ -14,10 +14,12 @@ const ACTS = [
 /** 单元主页：四圆钮与诗词同位置同尺寸，只把「讲」换成「唱」 */
 export function EnHome({ unit }: { unit: EnUnit }) {
   const [tips, setTips] = useState(false)
+  /* 4:3 场景与 1:1 场景的取景不同：方图那几单元把画面推近并靠左裁 */
+  const square = unit.id >= 'E1U4'
 
   return (
     <div className="page" style={{ padding: 0 }}>
-      <div className="home en" style={{ backgroundImage: `url(${enScene(unit, 0)})` }} />
+      <div className={`home en u-${unit.id.toLowerCase()} ${square ? 'sq' : ''}`} style={{ backgroundImage: `url(${enScene(unit, 0)})` }} />
       <Chrome backTo="/en" />
 
       <div className="home-inner">

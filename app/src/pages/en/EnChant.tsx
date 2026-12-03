@@ -46,7 +46,7 @@ export function EnChant({ unit }: { unit: EnUnit }) {
           <span /><span /><span /><span />
         </div>
 
-        <div className="en-chant-lines">
+        <div className={`en-chant-lines ${chant.lines.some((l) => l.length > 26) ? 'dense' : ''}`}>
           {chant.lines.map((line, i) => (
             <button
               key={i}
