@@ -1,5 +1,5 @@
-/* 小暖的诗集 · 离线缓存 Service Worker */
-const CACHE = 'nuanshi-v1';
+/* 小暖的书房 · 离线缓存 Service Worker */
+const CACHE = 'nuanshu-v2';
 const BASE = self.registration ? self.registration.scope : self.location.href;
 
 self.addEventListener('install', (event) => {
