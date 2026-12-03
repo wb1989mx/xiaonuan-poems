@@ -1345,6 +1345,19 @@ body {
   object-fit: contain;
 }
 
+/* 词多于 6 个（如数字 1–10）：五列两行，图和字同步缩小 */
+.en-word-grid.many {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.en-word-grid.many .en-word-card { border-radius: 18px; gap: 0; padding: 6px; }
+.en-word-grid.many .en-word-card img { width: 98px; height: 98px; }
+.en-word-grid.many .en-word { font-size: 24px; }
+.en-word-grid.many .en-ipa { font-size: 11px; }
+.en-word-grid.many .en-word-card .en-zh { font-size: 12px; }
+
 .en-word {
   font-family: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
   font-size: 34px;

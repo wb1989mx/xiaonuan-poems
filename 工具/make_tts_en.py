@@ -75,6 +75,19 @@ UNITS = [
             "I see a monkey looking at me.",
         ],
     ),
+    dict(
+        id="E1U4",
+        unitNo=4,
+        words=["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+        lines=["How many birds are there?", "Nine.", "How many tigers are there?", "Show me five."],
+        chant=[
+            "One finger, two fingers, three fingers, four.",
+            "One, two, three, four, five fingers more.",
+            "Six fingers, seven fingers, eight fingers, nine.",
+            "Six, seven, eight, nine, ten fingers.",
+            "Hooray!",
+        ],
+    ),
 ]
 
 

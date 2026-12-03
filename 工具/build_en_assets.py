@@ -126,11 +126,11 @@ def fit_content(im, pad=0.08):
     return canvas.resize((WORD_SIZE, WORD_SIZE), Image.LANCZOS)
 
 
-def do_words(uid, out, count):
+def do_words(uid, out, count, rows=2, fit=True):
     src = os.path.join(SRC, uid, "词卡", "sheet.png")
     im = Image.open(src).convert("RGB")
     w, h = im.size
-    cw, ch = w // 3, h // 2
+    cw, ch = w // 3, h // rows
     for i in range(count):
         r, c = divmod(i, 3)
         tile = im.crop((c * cw, r * ch, c * cw + cw, r * ch + ch))
@@ -140,7 +140,8 @@ def do_words(uid, out, count):
         tile = tile.resize((WORD_SIZE, WORD_SIZE), Image.LANCZOS)
         tile = whiten_bg(tile)
         tile = cut_bg(tile)
-        tile = fit_content(tile)
+        if fit:
+            tile = fit_content(tile)
         dst = os.path.join(out, f"w{i + 1}.webp")
         tile.save(dst, "WEBP", quality=WORD_Q, method=6)
         kb = os.path.getsize(dst) / 1024
@@ -161,12 +162,16 @@ def main():
     count = 5
     if "--words" in sys.argv:
         count = int(sys.argv[sys.argv.index("--words") + 1])
+    rows = 2
+    if "--rows" in sys.argv:
+        rows = int(sys.argv[sys.argv.index("--rows") + 1])
+    fit = "--nofit" not in sys.argv
     out = os.path.join(OUT, uid)
     os.makedirs(out, exist_ok=True)
     print(uid)
     do_scenes(uid, out)
     if os.path.exists(os.path.join(SRC, uid, "词卡", "sheet.png")):
-        do_words(uid, out, count)
+        do_words(uid, out, count, rows, fit)
     do_sticker(uid, out)
     files = sorted(os.listdir(out))
     total = sum(os.path.getsize(os.path.join(out, f)) for f in files) / 1024

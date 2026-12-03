@@ -1,0 +1,42 @@
+{
+  "id": "E1U4",
+  "unitNo": 4,
+  "title": "Numbers",
+  "zhTitle": "数字",
+  "lead": "How many birds are there? Nine.",
+  "words": [
+    { "word": "one", "ipa": "wʌn", "zh": "一", "img": "w1", "audio": "w1" },
+    { "word": "two", "ipa": "tuː", "zh": "二", "img": "w2", "audio": "w2" },
+    { "word": "three", "ipa": "θriː", "zh": "三", "img": "w3", "audio": "w3" },
+    { "word": "four", "ipa": "fɔː", "zh": "四", "img": "w4", "audio": "w4" },
+    { "word": "five", "ipa": "faɪv", "zh": "五", "img": "w5", "audio": "w5" },
+    { "word": "six", "ipa": "sɪks", "zh": "六", "img": "w6", "audio": "w6" },
+    { "word": "seven", "ipa": "ˈsevn", "zh": "七", "img": "w7", "audio": "w7" },
+    { "word": "eight", "ipa": "eɪt", "zh": "八", "img": "w8", "audio": "w8" },
+    { "word": "nine", "ipa": "naɪn", "zh": "九", "img": "w9", "audio": "w9" },
+    { "word": "ten", "ipa": "ten", "zh": "十", "img": "w10", "audio": "w10" }
+  ],
+  "lines": [
+    { "text": "How many birds are there?", "zh": "那儿有几只鸟？", "audio": "l1" },
+    { "text": "Nine.", "zh": "九只。", "audio": "l2" },
+    { "text": "How many tigers are there?", "zh": "那儿有几只老虎？", "audio": "l3" },
+    { "text": "Show me five.", "zh": "给我看看五个。", "audio": "l4" }
+  ],
+  "chant": {
+    "lines": [
+      "One finger, two fingers, three fingers, four.",
+      "One, two, three, four, five fingers more.",
+      "Six fingers, seven fingers, eight fingers, nine.",
+      "Six, seven, eight, nine, ten fingers.",
+      "Hooray!"
+    ],
+    "audio": "cf"
+  },
+  "scenes": ["s1", "s2", "s3", "s4"],
+  "sticker": "sticker",
+  "parentTips": [
+    "这一单元是数字 1–10，句子是 How many … are there? 问数量，回答直接说数字。",
+    "容易错的音：three 咬舌 /θ/，five 结尾 /v/ 要出声，eight 只有一个音节 /eɪt/。",
+    "家里顺手练：抓一把积木或葡萄，问 How many … are there? 一起数；玩 Show me five，伸手比数字。"
+  ]
+}

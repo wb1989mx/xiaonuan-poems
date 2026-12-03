@@ -45,7 +45,7 @@ export function EnWords({ unit }: { unit: EnUnit }) {
         </div>
       </div>
 
-      <div className="en-word-grid">
+      <div className={`en-word-grid ${unit.words.length > 6 ? 'many' : ''}`}>
         {unit.words.map((w, i) => (
           <button
             key={w.word}
