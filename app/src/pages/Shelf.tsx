@@ -1,5 +1,5 @@
 import { poems, sceneUrl } from '../content'
-import { units } from '../content/en'
+import { units, enScene } from '../content/en'
 import { finishedCount, stickerCount, enFinishedCount, enStickerCount } from '../lib/progress'
 import { go } from '../lib/router'
 import { Chrome } from '../components/Frame'
@@ -26,11 +26,7 @@ export function Shelf() {
         </button>
 
         <button className="shelf-card en" onClick={() => go('/en')}>
-          <div className="shelf-abc">
-            <span>Aa</span>
-            <span>Bb</span>
-            <span>Cc</span>
-          </div>
+          {units.length > 0 && <img src={enScene(units[0], 0)} alt="英语" />}
           <div className="shelf-mask en" />
           <div className="shelf-text">
             <div className="shelf-tag">英语</div>

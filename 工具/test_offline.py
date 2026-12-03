@@ -6,7 +6,7 @@
 做法：
   1. 连上一个已启动的无头 Chrome（--remote-debugging-port）
   2. 等 navigator.serviceWorker.controller 出现
-  3. 读 caches 里 nuanshi-v1 的条目数
+  3. 读 caches 里 nuanshu-v2 的条目数
   4. Network.emulateNetworkConditions 切离线 → reload → 截图
 
 用法：
@@ -60,6 +60,10 @@ def main():
     cdp.call("Runtime.enable")
     cdp.call("Network.enable")
 
+    # 先真的打开一次页面，给 Service Worker 装缓存的时间（19MB 要几十秒）
+    cdp.call("Page.navigate", {"url": url})
+    time.sleep(30)
+
     # 等 controller 就位（最多 20 秒）
     ok = False
     for _ in range(40):
@@ -70,7 +74,7 @@ def main():
     print("SW 控制页面：", ok)
 
     count = cdp.eval(
-        "caches.open('nuanshi-v1').then(c => c.keys()).then(k => k.length)",
+        "caches.open('nuanshu-v2').then(c => c.keys()).then(k => k.length)",
         await_promise=True,
     )
     print("缓存条目数：", count)

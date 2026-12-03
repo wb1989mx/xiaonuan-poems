@@ -1174,7 +1174,7 @@ body {
 
 /* 英语卡：暖橙底上压浅一层，别压成褐色 */
 .shelf-mask.en {
-  background: linear-gradient(180deg, rgba(255, 233, 201, 0) 42%, rgba(196, 116, 58, 0.52) 100%);
+  background: linear-gradient(180deg, rgba(255, 233, 201, 0.05) 30%, rgba(196, 116, 58, 0.62) 100%);
 }
 
 /* ========== 英语：单元主页 ========== */
